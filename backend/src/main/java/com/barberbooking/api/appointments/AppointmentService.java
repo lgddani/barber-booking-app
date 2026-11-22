@@ -17,6 +17,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.dao.CannotAcquireLockException;
 
 @Service
 @RequiredArgsConstructor
@@ -74,7 +75,7 @@ public class AppointmentService {
         // 5. SEGUNDA LÍNEA DE DEFENSA (Definitiva): Ejecución inmediata contra PostgreSQL
         try {
             appointmentRepository.saveAndFlush(appointment);
-        } catch (DataIntegrityViolationException ex) {
+        } catch (DataIntegrityViolationException | CannotAcquireLockException ex) {
             throw new SlotNotAvailableException();
         }
 

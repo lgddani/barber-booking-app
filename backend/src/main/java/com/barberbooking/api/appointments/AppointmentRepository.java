@@ -38,4 +38,6 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
             @Param("to") Instant to,
             @Param("excludedStatuses") Collection<AppointmentStatus> excludedStatuses
     );
+
+    List<Appointment> findByBarberIdOrderByStartAtAsc(UUID barberId);
 }
